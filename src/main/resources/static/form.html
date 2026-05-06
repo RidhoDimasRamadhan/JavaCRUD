@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Data Pribadi</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-body-tertiary">
+
+<main class="container py-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mx-auto" style="max-width:680px;">
+
+        <header class="card-header bg-primary bg-gradient text-white border-0 py-3 px-4">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-white bg-opacity-25 rounded-3 d-flex align-items-center justify-content-center"
+                     style="width:44px;height:44px;font-size:1.4rem;">
+                    <i class="bi bi-person-vcard" aria-hidden="true"></i>
+                </div>
+                <div>
+                    <h1 class="h5 mb-0 fw-bold">Aplikasi Data Pribadi</h1>
+                    <small class="opacity-75" id="formTitle">Tambah Data Baru</small>
+                </div>
+            </div>
+        </header>
+
+        <div class="card-body p-4">
+
+            <div class="mb-4">
+                <span id="modeBadge" class="badge rounded-pill text-bg-success px-3 py-2">
+                    <i class="bi bi-plus-circle" aria-hidden="true"></i> Tambah
+                </span>
+            </div>
+
+            <form id="personForm" novalidate>
+
+                <div class="mb-3">
+                    <label for="nik" class="form-label fw-semibold">
+                        <i class="bi bi-hash" aria-hidden="true"></i> NIK <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="nik" name="nik"
+                           inputmode="numeric" pattern="\d+" maxlength="32"
+                           autocomplete="off" required>
+                    <div class="invalid-feedback" data-error-for="nik"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="namaLengkap" class="form-label fw-semibold">
+                        <i class="bi bi-person" aria-hidden="true"></i> Nama Lengkap <span class="text-danger">*</span>
+                    </label>
+                    <input type="text" class="form-control" id="namaLengkap" name="namaLengkap"
+                           maxlength="150" autocomplete="off" required>
+                    <div class="invalid-feedback" data-error-for="namaLengkap"></div>
+                </div>
+
+                <fieldset class="mb-3">
+                    <legend class="form-label fw-semibold col-form-label py-0">
+                        <i class="bi bi-gender-ambiguous" aria-hidden="true"></i> Jenis Kelamin
+                    </legend>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="jenisKelamin"
+                               id="jkLaki" value="LAKI_LAKI" checked>
+                        <label class="form-check-label" for="jkLaki">Laki-laki</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="jenisKelamin"
+                               id="jkPerempuan" value="PEREMPUAN">
+                        <label class="form-check-label" for="jkPerempuan">Perempuan</label>
+                    </div>
+                    <div class="invalid-feedback d-block" data-error-for="jenisKelamin"></div>
+                </fieldset>
+
+                <div class="mb-3">
+                    <label for="tanggalLahir" class="form-label fw-semibold">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i> Tanggal Lahir
+                    </label>
+                    <input type="date" class="form-control" id="tanggalLahir" name="tanggalLahir">
+                    <div class="invalid-feedback" data-error-for="tanggalLahir"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="alamat" class="form-label fw-semibold">
+                        <i class="bi bi-geo-alt" aria-hidden="true"></i> Alamat
+                    </label>
+                    <textarea class="form-control" id="alamat" name="alamat" rows="3"></textarea>
+                    <div class="invalid-feedback" data-error-for="alamat"></div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="negara" class="form-label fw-semibold">
+                        <i class="bi bi-globe2" aria-hidden="true"></i> Negara
+                    </label>
+                    <select class="form-select" id="negara" name="negara">
+                        <option value="">Pilih Negara</option>
+                    </select>
+                    <div class="invalid-feedback" data-error-for="negara"></div>
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <button type="submit" class="btn btn-primary px-4" id="btnSubmit">
+                        <i class="bi bi-check-lg" aria-hidden="true"></i> <span>Simpan</span>
+                    </button>
+                    <a href="index.html" class="btn btn-light px-4 border">
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i> Kembali
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</main>
+
+<div class="toast-container position-fixed top-0 end-0 p-3" aria-live="polite" aria-atomic="true"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/form.js"></script>
+</body>
+</html>

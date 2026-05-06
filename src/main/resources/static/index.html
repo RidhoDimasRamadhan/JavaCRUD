@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Data Pribadi</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-body-tertiary">
+
+<main class="container py-4">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+        <header class="card-header bg-primary bg-gradient text-white border-0 py-3 px-4">
+            <div class="d-flex align-items-center gap-3">
+                <div class="bg-white bg-opacity-25 rounded-3 d-flex align-items-center justify-content-center"
+                     style="width:44px;height:44px;font-size:1.4rem;">
+                    <i class="bi bi-person-vcard" aria-hidden="true"></i>
+                </div>
+                <div>
+                    <h1 class="h5 mb-0 fw-bold">Aplikasi Data Pribadi</h1>
+                    <small class="opacity-75">Kelola data identitas pengguna</small>
+                </div>
+            </div>
+        </header>
+
+        <div class="card-body p-4">
+
+            <!-- Search panel -->
+            <section class="bg-warning-subtle border border-warning-subtle rounded-3 p-3 p-md-4 mb-4">
+                <form id="searchForm" class="row g-3">
+                    <div class="col-md-6">
+                        <label for="filterNik" class="form-label fw-semibold text-warning-emphasis mb-1">
+                            <i class="bi bi-hash" aria-hidden="true"></i> NIK
+                        </label>
+                        <input type="text" class="form-control" id="filterNik"
+                               inputmode="numeric" pattern="\d*"
+                               placeholder="Cari berdasarkan NIK"
+                               autocomplete="off">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="filterNama" class="form-label fw-semibold text-warning-emphasis mb-1">
+                            <i class="bi bi-person" aria-hidden="true"></i> Nama
+                        </label>
+                        <input type="text" class="form-control" id="filterNama"
+                               placeholder="Cari berdasarkan Nama"
+                               autocomplete="off">
+                    </div>
+                    <div class="col-12 d-flex justify-content-end gap-2 flex-wrap">
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-search" aria-hidden="true"></i> Search
+                        </button>
+                        <a href="form.html?mode=add" class="btn btn-success px-4">
+                            <i class="bi bi-plus-lg" aria-hidden="true"></i> Add
+                        </a>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Section header -->
+            <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+                <h2 class="h6 mb-0 fw-semibold text-secondary">
+                    <i class="bi bi-list-ul" aria-hidden="true"></i> Daftar Data Pribadi
+                </h2>
+                <small class="text-muted" id="rowCount" aria-live="polite"></small>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive border rounded-3">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr class="text-uppercase small text-secondary">
+                            <th scope="col" class="text-center" style="width:50px;">No</th>
+                            <th scope="col">NIK</th>
+                            <th scope="col">Nama Lengkap</th>
+                            <th scope="col" class="text-center" style="width:70px;">Umur</th>
+                            <th scope="col">Tanggal Lahir</th>
+                            <th scope="col">Jenis Kelamin</th>
+                            <th scope="col">Alamat</th>
+                            <th scope="col">Negara</th>
+                            <th scope="col" class="text-center" style="width:160px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataBody">
+                        <!-- rows rendered by index.js -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<!-- Delete confirmation modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow">
+            <div class="modal-body text-center pt-4 px-4">
+                <div class="d-inline-flex align-items-center justify-content-center bg-danger-subtle text-danger rounded-circle mb-3"
+                     style="width:64px;height:64px;font-size:1.75rem;">
+                    <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                </div>
+                <h5 class="fw-bold mb-2" id="confirmDeleteTitle">Konfirmasi Hapus</h5>
+                <p class="text-secondary mb-0" id="confirmDeleteText">Anda yakin menghapus data ini?</p>
+            </div>
+            <div class="modal-footer border-0 justify-content-center pb-4">
+                <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg" aria-hidden="true"></i> Batal
+                </button>
+                <button type="button" class="btn btn-danger px-4" id="btnConfirmDelete">
+                    <i class="bi bi-trash" aria-hidden="true"></i> Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container position-fixed top-0 end-0 p-3" aria-live="polite" aria-atomic="true"></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
